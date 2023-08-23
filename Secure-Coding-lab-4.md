@@ -172,3 +172,129 @@ int main(void)
 
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/a56c6016-8b6d-4318-a704-017f580797c5)
 
+
+4.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/types.h>
+#include <dirent.h>
+char dirnames[100][100][100]={0}; 
+int tree(const char *path, int level) {
+int k=1;
+struct dirent *dp;
+DIR *dir = opendir(path);
+if (!dir)
+return 0;
+while((dp = readdir(dir)) != NULL)
+{
+if (strcmp(dp->d_name, ".") != 0 && strcmp(dp->d_name, "..")
+!= 0)
+strcpy(dirnames[level][k++], dp->d_name);
+}
+closedir(dir);
+return k;
+}
+int main()
+{
+static int k=0, arr[100];
+struct dirent *dp;
+int ch;
+char dirnm[10]={0}, filenm[10]={0}, command[50]={0}; do
+{
+printf("\nChoose an option\n\n");
+printf("1. Listing Files & Directories in tree view\n"); 
+printf("2. Remove Duplicate files\n");
+printf("3. Exit\n\n");
+printf("Enter the choice: ");
+scanf("%d", &ch);
+if(ch == 1)
+{
+system("tree -D");
+}
+if(ch == 2)
+{
+system("tree -D");
+DIR *dir = opendir(".");
+if(!dir)
+return 0;
+while((dp = readdir(dir)) != NULL)
+{
+char *ptr1=strtok(dp->d_name, ".");
+char *ptr2=strtok(NULL, ".");
+if (strcmp(dp->d_name, ".") != 0 && strcmp(dp->d_name, "..")
+!= 0 && ptr2==NULL)
+{
+strcpy(dirnames[k++][0], dp->d_name);
+}
+}
+for(int i=0; i<k; i++)
+arr[i] = tree(dirnames[i][0], i);
+for(int i=0; i<k-1; i++)
+{
+for(int j=1; j<arr[i]; j++)
+{
+for(int x=i+1; x<k; x++)
+{
+for(int y=1; y<arr[x]; y++)
+{
+if(strcmp(dirnames[i][j], dirnames[x][y])==0)
+printf("%s %s have duplicate files in %s\n", dirnames[i][0], dirnames[x][0], dirnames[i][j]);
+}
+}
+}
+}
+int flag=1;
+printf("\nEnter the directory name of duplicate file: "); scanf("%s", dirnm);
+printf("\nEnter the filename: ");
+scanf("%s", filenm);
+for(int i=0; i<k; i++)
+{
+if(strcmp(dirnames[i][0], dirnm)==0)
+{
+flag=0;
+break;
+}
+}
+if(flag)
+
+{
+printf("Directory not found\n");
+exit(0);
+}
+for(int i=0; i<k; i++)
+{
+for(int j=1; j<arr[i]; j++)
+{
+if(strcmp(dirnames[i][j], filenm)==0)
+{
+flag=0;
+break;
+}
+}
+}
+if(flag)
+{
+printf("File not found\n");
+exit(0);
+}
+else
+{
+char temp[100]={0};
+strcpy(command, "rm ");
+strcat(temp, dirnm);
+strcat(temp, "/");
+strcat(temp, filenm);
+strcat(command, temp);
+int stat = system(command);
+if(!stat)
+printf("%s from %s successfully removed..!\n", filenm, dirnm); }
+}
+if(ch == 3)
+{
+exit(0); }
+}while(ch<3); return 0;
+}
+
+
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/bdde4724-243d-4869-b28e-3ddb37fd8206)
