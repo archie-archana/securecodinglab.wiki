@@ -301,3 +301,12 @@ exit(0); }
 
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/98e714c8-cc5b-4fbb-a10f-61514daf78d6)
 
+STrace
+
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/47bf71c6-03bc-4f76-af2b-f92d76203939)
+
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/2d261cf5-ea11-4b7c-bd06-540881f256f9)
+
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/2864db26-f934-4f56-a0c0-78ad3d66ad85)
+
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/00d573e4-c0d6-445f-ad51-ef06648efadc)
