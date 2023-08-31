@@ -310,3 +310,13 @@ STrace
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/2864db26-f934-4f56-a0c0-78ad3d66ad85)
 
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/00d573e4-c0d6-445f-ad51-ef06648efadc)
+
+
+trace -t
+
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/14bd559b-2c98-4560-b170-e250d060cef6)
+
+trace -T
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/4d833d72-7541-4a23-ae3b-b56f9a65d109)
+
+
