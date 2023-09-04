@@ -301,6 +301,112 @@ exit(0); }
 
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/98e714c8-cc5b-4fbb-a10f-61514daf78d6)
 
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <dirent.h>
+#include <sys/stat.h>
+#include <time.h>
+
+// Structure to hold file information
+struct FileInfo {
+    char filename[256];
+    char folderPath[256];
+    time_t creationTime;
+};
+
+void findDuplicateFiles(const char *folderPath, struct FileInfo *files, int *fileCount) {
+    DIR *dir;
+    struct dirent *entry;
+
+    dir = opendir(folderPath);
+    if (!dir) {
+        perror("Error opening directory");
+        return;
+    }
+
+    while ((entry = readdir(dir)) != NULL) {
+        if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0) {
+            continue;
+        }
+
+        char filePath[256];
+        snprintf(filePath, sizeof(filePath), "%s/%s", folderPath, entry->d_name);
+
+        struct stat fileStat;
+        if (stat(filePath, &fileStat) == -1) {
+            perror("Error getting file information");
+            continue;
+        }
+
+        if (S_ISREG(fileStat.st_mode)) {
+            int i;
+            for (i = 0; i < *fileCount; ++i) {
+                if (strcmp(files[i].filename, entry->d_name) == 0) {
+                    printf("Duplicate found: %s\n", entry->d_name);
+                    printf("  Folder: %s\n", files[i].folderPath);
+                    printf("  Created: %s", ctime(&files[i].creationTime));
+                    break;
+                }
+            }
+
+            if (i == *fileCount) {
+                strcpy(files[*fileCount].filename, entry->d_name);
+                strcpy(files[*fileCount].folderPath, folderPath);
+                files[*fileCount].creationTime = fileStat.st_ctime;
+                (*fileCount)++;
+            }
+        } else if (S_ISDIR(fileStat.st_mode)) {
+            char subfolderPath[256];
+            snprintf(subfolderPath, sizeof(subfolderPath), "%s/%s", folderPath, entry->d_name);
+            findDuplicateFiles(subfolderPath, files, fileCount);
+        }
+    }
+
+    closedir(dir);
+}
+
+void removeDuplicates(struct FileInfo *files, int fileCount) {
+    printf("\nDo you want to keep or delete each duplicate?\n");
+    for (int i = 0; i < fileCount; ++i) {
+        char choice;
+        printf("\nDuplicate: %s\n", files[i].filename);
+        printf("  Folder: %s\n", files[i].folderPath);
+        printf("  Created: %s", ctime(&files[i].creationTime));
+        printf("  Keep? (y/n): ");
+        scanf(" %c", &choice);
+
+        if (choice == 'n' || choice == 'N') {
+            char filePath[256];
+            snprintf(filePath, sizeof(filePath), "%s/%s", files[i].folderPath, files[i].filename);
+            if (remove(filePath) == 0) {
+                printf("Deleted %s\n", filePath);
+            } else {
+                perror("Error deleting file");
+            }
+        }
+    }
+}
+
+int main(int argc, char *argv[]) {
+    if (argc != 2) {
+        fprintf(stderr, "Usage: %s <folder_path>\n", argv[0]);
+        return 1;
+    }
+
+    const char *folderPath = argv[1];
+    struct FileInfo files[100];
+    int fileCount = 0;
+
+    findDuplicateFiles(folderPath, files, &fileCount);
+
+    removeDuplicates(files, fileCount);
+
+    return 0;
+}
+
+
 STrace
 
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/47bf71c6-03bc-4f76-af2b-f92d76203939)
