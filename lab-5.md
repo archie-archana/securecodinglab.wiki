@@ -4,11 +4,14 @@
 
 
 2a
+
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/e1f915d6-e103-4089-a5dd-ce9e64d4106e)
 
 2b
+
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/e925de1a-11ac-44cb-937e-957b4f452a7a)
 
+3.
 
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/cdcc1c85-8ec1-4234-b1f2-b256d2b09626)
 
