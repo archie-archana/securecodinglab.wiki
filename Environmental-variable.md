@@ -38,4 +38,10 @@ diff
 
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/01ab4f08-dd71-4540-a157-1983a4f16dd9)
 
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/11bc4555-2aa7-4692-bec1-6596f8acaac9)
+
+2.6 Task 6: The PATH Environment Variable and Set-UID Programs
+
+
+
 
