@@ -47,6 +47,8 @@ diff
 
 when the program is compiled,  system(ls) is executed as it is a setuid program the default /bin/sh will point to /bin/dash which recognizes the setuid id program and changes its euid and the program loses its privileges thus preventing out attack so we soft-linking(-s)  forcefully(-f) to /bin/zsh(our shell) therefore the euid will not be changed.And we will able to run the program and view the files in the home directory.
 
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/e3dc0a24-f56e-484e-b025-64e56a6cb549)
+
 
 
 
