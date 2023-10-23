@@ -49,6 +49,30 @@ when the program is compiled,  system(ls) is executed as it is a setuid program 
 
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/e3dc0a24-f56e-484e-b025-64e56a6cb549)
 
+### Task 7: The LD_PRELOAD environment variable and Set-UID Programs
+
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/cab65217-ef83-4d2f-bd5b-a17d8dba706c)
 
 
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/228f967c-70f4-4c3d-884f-4a4ebac7bbeb)
 
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/2b6cf069-b51d-4125-acf4-78542b8200c1)
+
+
+* Make myprog a regular program, and run it as a normal user.
+
+   When myprog executed as normal program it prints "i am not sleeping"
+
+• Make myprog a Set-UID root program, and run it as a normal user.
+
+   when myprog is changed as setuid program and executed as normal user it doesnt print anything 
+
+• Make myprog a Set-UID root program, export the LD PRELOAD environment variable again in
+the root account and run it.
+
+   when myprog executed as root user  program it prints "i am not sleeping"
+   
+• Make myprog a Set-UID user1 program (i.e., the owner is user1, which is another user account),
+export the LD PRELOAD environment variable again in a different user’s account (not-root user) and
+run it
+   when myprog executed as arch user  program it prints "i am not sleeping"
