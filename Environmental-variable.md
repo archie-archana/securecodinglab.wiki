@@ -88,4 +88,8 @@ run it
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/172f3ec8-f70e-474c-9faa-8ef0372d6ec1)
 
 
+Task 9: Capability Leaking
+
+
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/d888a958-ed79-4ebd-8746-f3549738f6df)
 
