@@ -34,4 +34,24 @@ Task 3.A: Applying the Principle of Least Privilege
 
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/c5c0d3fc-d777-4c4a-a6d1-d45d447254d6)
 
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/b7519683-0089-4f1e-8f47-9bad65a95589)
+
+
+Task 3.B: Using Ubuntu’s Built-in Scheme
+
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/151434be-cb79-4de5-ae00-1259297c1f85)
+
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/3f9eae98-e887-4907-9174-a94ad033b04a)
+
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/a86775a6-a970-4251-94b3-26811b3856e1)
+
+1-) How does the protection scheme work ?
+
+Symbolic Link protection only allows fopen system call, when the owner of the symbolic link match either the follower or the directory owner.
+
+2-) What are the limitations of this scheme ?
+
+They block a nonprivileged user from hardlinking / softlinking to files that they do not own.
+
+
 
