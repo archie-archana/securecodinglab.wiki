@@ -28,4 +28,5 @@ From the server printout, we get the address of the target variable as 0x080e508
 
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/d1546765-dff7-420a-b83e-a818dadab877)
 
-![image](https://github.com/archie-archana/securecodinglab/assets/140914702/a04b931a-1358-4d68-9265-ed0d561d6be9)
+![image](https://github.com/archie-archana/securecodinglab/assets/140914702/574707e0-5969-498f-8af9-6e8f5253eeac)
+
