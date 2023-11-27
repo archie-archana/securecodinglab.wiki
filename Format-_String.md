@@ -1,15 +1,15 @@
-## Task 1: Crashing the Program
+
 
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/eeb613b7-6819-4aff-ac15-0a465dd3014e)
 
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/9b62114e-b43a-447a-a7cd-681d4100d539)
 
-## Task 2: Printing Out the Server Program’s Memory
 
+## Task 1: Crashing the Program
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/5942d703-3134-4f31-bda7-5ff66168c8a7)
 
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/a51bf439-9266-46b8-95b2-0065bb5ebbc8)
-
+## Task 2: Printing Out the Server Program’s Memory
 Task 2.A: Stack Data
 
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/ec74a9eb-a0ed-4a0e-869b-f4171fb87ff2)
