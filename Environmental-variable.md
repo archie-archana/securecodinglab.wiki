@@ -1,7 +1,9 @@
 2.1 Task 1: Manipulating Environment Variables
+
 In order to print all environment variables, I typed printenv. The output shows that
 environment variables are just variable = value pairs. Entering env would give a similar
 output.
+
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/aa2367d2-5b78-42ab-a2d3-24f9d3aab824)
 ![image](https://github.com/archie-archana/securecodinglab/assets/140914702/59be859c-36ee-4d04-a5f5-5a40f1b8535d)
 
